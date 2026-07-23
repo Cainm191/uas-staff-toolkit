@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#b81f24" />
+  <title>UAS Staff Toolkit</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div>
+      <div class="eyebrow">UNLIMITED AIRSOFT SHOP</div>
+      <h1>Staff Toolkit</h1>
+    </div>
+    <button id="installBtn" class="secondary hidden">Install</button>
+  </header>
+
+  <main>
+    <section class="hero card">
+      <div>
+        <h2>What do you need to do?</h2>
+        <p>Product help, chrono testing, compatibility notes and Tech Bench intake.</p>
+      </div>
+      <input id="globalSearch" type="search" placeholder="Search model, brand, platform or note…" />
+    </section>
+
+    <nav class="tabs" aria-label="Toolkit sections">
+      <button class="tab active" data-tab="products">Products</button>
+      <button class="tab" data-tab="chrono">Chrono</button>
+      <button class="tab" data-tab="compatibility">Compatibility</button>
+      <button class="tab" data-tab="intake">Tech Bench</button>
+      <button class="tab" data-tab="notes">Notes</button>
+    </nav>
+
+    <section id="products" class="panel active">
+      <div class="toolbar">
+        <select id="typeFilter"><option value="">All types</option><option>AEG</option><option>GBB</option><option>Spring</option><option>HPA</option><option>Accessory</option></select>
+        <button id="addProductBtn">+ Product</button>
+      </div>
+      <div id="productList" class="grid"></div>
+    </section>
+
+    <section id="chrono" class="panel">
+      <div class="card form-card">
+        <h2>Chronograph & Joule Calculator</h2>
+        <div class="two-col">
+          <label>Gun / reference<input id="chronoGun" placeholder="e.g. G&G CM16 Raider" /></label>
+          <label>BB weight (g)<input id="bbWeight" type="number" step="0.01" value="0.20" /></label>
+          <label>FPS<input id="fps" type="number" step="1" placeholder="e.g. 330" /></label>
+          <label>Test conditions<input id="conditions" placeholder="Battery/gas, temperature…" /></label>
+        </div>
+        <div id="jouleResult" class="result">Enter FPS to calculate energy.</div>
+        <button id="saveChrono">Save test</button>
+      </div>
+      <div class="card">
+        <div class="section-title"><h2>Saved tests</h2><button class="danger ghost" id="clearChrono">Clear</button></div>
+        <div id="chronoList"></div>
+      </div>
+    </section>
+
+    <section id="compatibility" class="panel">
+      <div class="card form-card">
+        <h2>Compatibility Finder</h2>
+        <input id="compatSearch" type="search" placeholder="Search Glock, V2 gearbox, M4 mag, 11.1V…" />
+        <div id="compatList" class="stack"></div>
+        <button id="addCompatBtn">+ Add compatibility note</button>
+      </div>
+    </section>
+
+    <section id="intake" class="panel">
+      <div class="card form-card">
+        <h2>Tech Bench Intake</h2>
+        <div class="two-col">
+          <label>Customer name<input id="customerName" /></label>
+          <label>Contact<input id="customerContact" /></label>
+          <label>Gun / model<input id="repairGun" /></label>
+          <label>Serial / identifying mark<input id="serial" /></label>
+        </div>
+        <label>Reported issue<textarea id="issue" rows="3" placeholder="What is happening, when it started, ammunition/battery/gas used…"></textarea></label>
+        <fieldset>
+          <legend>Items received</legend>
+          <label class="check"><input type="checkbox" value="Magazine" class="received" /> Magazine</label>
+          <label class="check"><input type="checkbox" value="Battery" class="received" /> Battery</label>
+          <label class="check"><input type="checkbox" value="Case" class="received" /> Case</label>
+          <label class="check"><input type="checkbox" value="Other accessories" class="received" /> Other accessories</label>
+        </fieldset>
+        <label>Initial inspection / safety notes<textarea id="inspection" rows="3"></textarea></label>
+        <button id="createTicket">Create ticket</button>
+      </div>
+      <div id="ticketList" class="stack"></div>
+    </section>
+
+    <section id="notes" class="panel">
+      <div class="card form-card">
+        <h2>Shift Notes & Quick Answers</h2>
+        <textarea id="noteText" rows="4" placeholder="Add a product quirk, customer FAQ, restock reminder, tested battery fit…"></textarea>
+        <div class="two-col"><input id="noteTag" placeholder="Tag: battery, GBB, stock…" /><button id="saveNote">Save note</button></div>
+      </div>
+      <div id="noteList" class="stack"></div>
+    </section>
+  </main>
+
+  <dialog id="productDialog">
+    <form method="dialog" id="productForm">
+      <h2>Add / edit product</h2>
+      <input type="hidden" id="productId" />
+      <label>Name<input id="productName" required /></label>
+      <div class="two-col">
+        <label>Brand<input id="productBrand" /></label>
+        <label>Type<select id="productType"><option>AEG</option><option>GBB</option><option>Spring</option><option>HPA</option><option>Accessory</option></select></label>
+        <label>Price (NZD)<input id="productPrice" type="number" step="0.01" /></label>
+        <label>Platform<input id="productPlatform" placeholder="M4, Glock, V2, AK…" /></label>
+      </div>
+      <label>Key selling points<textarea id="productSelling" rows="3"></textarea></label>
+      <label>Compatibility / warnings<textarea id="productWarnings" rows="3"></textarea></label>
+      <div class="dialog-actions"><button value="cancel" class="secondary">Cancel</button><button id="saveProduct" value="default">Save</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="compatDialog">
+    <form method="dialog" id="compatForm">
+      <h2>Add compatibility note</h2>
+      <label>Title<input id="compatTitle" required /></label>
+      <label>Keywords<input id="compatKeywords" placeholder="M4, STANAG, V2, G&G" /></label>
+      <label>Note<textarea id="compatBody" rows="5" required></textarea></label>
+      <div class="dialog-actions"><button value="cancel" class="secondary">Cancel</button><button id="saveCompat" value="default">Save</button></div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
